@@ -10,6 +10,10 @@ Personal portfolio of **Glyza Sophia D. Cortez**, a 4th-year Computer Engineerin
 
 - **3D keypad navigation.** An interactive G·L·Y·Z·A keypad built with three.js. Hover a key to preview a section, click to jump to it, or press the letters on your keyboard.
 - **Satyr, the assistant.** An animated pixel-art helper in the top bar who blinks, greets visitors and answers common questions about me from answers I wrote.
+- **Organized with tabs.** Skills and certificates are sorted into tabs by area, and a "What I bring" section links each strength to its proof.
+- **EVHUB system diagram** showing how the phone, web app, MySQL database, Raspberry Pi 5, ESP32, relay board and charging module connect.
+- **Resume section** with a preview, download and full-view buttons.
+- **Phone menu** with every section, numbered.
 - **Journey timeline.** A scroll-animated timeline from my first year to my capstone.
 - **Light and dark mode.** Dark by default; each visitor's choice is remembered.
 - **Boot screen, signal-trace cursor and starfield background** with circuit traces.
@@ -22,13 +26,17 @@ Personal portfolio of **Glyza Sophia D. Cortez**, a 4th-year Computer Engineerin
 
 **EVHUB: Solar-Powered Charging Station for E-Trike and E-Quad** (capstone project)
 
-A solar-powered charging station for electric vehicles in Barangay Milagrosa, with three voltage-specific ports (48 V, 51.2 V and 60 V) that support KUDA and NWOW e-trike and e-quad models. Users register, reserve a port by scanning a QR code and monitor their charging from their phone; administrators manage the station through a dashboard.
+A solar-powered charging station for electric vehicles in Barangay Milagrosa, Calamba, Laguna, with three voltage-specific ports (48 V, 51.2 V and 60 V) that support KUDA and NWOW e-trike and e-quad models. Users register, reserve a port by scanning a QR code and monitor their charging from their phone; administrators manage the station through a dashboard.
 
 My contribution:
 - Integrated the ESP32, Raspberry Pi 5, relay board and charging module into one system
-- Developed the full-stack software
+- Built the web app where users register, reserve a port by QR code and monitor charging
+- Built the admin dashboard and the MySQL database behind it
+- Wrote the ESP32 firmware in C++ that switches the relay for each port
+- Connected the Raspberry Pi 5 and ESP32 over USB serial using JSON messages
+- Deployed the web app on Vercel
 
-Tech stack: Python, JavaScript, HTML/CSS, C++ (ESP32 firmware), Raspberry Pi 5, USB Serial (JSON), Vercel, Git/GitHub
+Tech stack: Python, JavaScript, HTML/CSS, C++ (ESP32 firmware), Raspberry Pi 5, USB Serial (JSON), MySQL, Vercel, Git/GitHub
 
 ## Built with
 
