@@ -499,18 +499,6 @@ footer{position:relative;z-index:1;padding-block:72px 40px}
 .peek-x:hover{color:var(--fg);border-color:var(--line-strong)}
 @media (prefers-reduced-motion:reduce){.peek .sprite,.nav-chat:hover .satyr-av{animation:none}}
 
-/* project hover previews */
-.proj-visual.has-preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .35s ease;pointer-events:none}
-.proj-visual.has-preview.playing video{opacity:1}
-.proj-visual.has-preview.playing img{transform:none!important}
-.preview-chip{position:absolute;right:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(10,8,17,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line-strong);font-family:var(--mono);font-size:11px;color:var(--fg);letter-spacing:.03em;transition:opacity .3s}
-.preview-chip em{font-style:normal}
-.preview-chip i{width:7px;height:7px;border-radius:50%;background:var(--lilac)}
-.preview-chip .pc-live{display:none}
-.playing .preview-chip .pc-live{display:inline}
-.playing .preview-chip .pc-idle{display:none}
-.playing .preview-chip i{background:#ff6b8b;box-shadow:0 0 8px #ff6b8b;animation:pulse 1.2s ease-in-out infinite}
-@media (hover:none){.preview-chip .pc-idle{display:none}.preview-chip{opacity:0}.playing .preview-chip{opacity:1}}
 
 /* journey timeline */
 .journey{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:22px}
@@ -589,6 +577,135 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
 @media (max-width:370px){.brand{font-size:12px}}
 @media (max-width:330px){.brand{font-size:0;gap:0}}
 
+
+/* ---------- EVHUB detail ---------- */
+.specs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.specs li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(var(--deep),.35);display:grid;gap:2px;min-width:0}
+.specs b{font-family:var(--display);font-weight:600;font-size:16px;color:var(--fg);line-height:1.2}
+.specs span{font-size:12.5px;color:var(--muted)}
+.proj-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.proj-cols h4,.edu-h{margin:0 0 8px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--lilac)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px;color:var(--body-ink);line-height:1.5}
+.ticks svg{width:16px;height:16px;margin-top:3px;color:var(--orchid)}
+.proj.feature{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.proj.feature .proj-body{gap:16px}
+
+/* ---------- certificates (compact list) ---------- */
+.cert-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cert-item{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:stretch;min-height:104px}
+.cert-item .cert-thumb{aspect-ratio:auto;height:100%;min-height:104px;border-bottom:0;border-right:1px solid var(--line)}
+.cert-item .cert-thumb img{object-position:0 0}
+.cert-badge{display:grid;place-items:center;background:linear-gradient(140deg,#2a2045,#3b2a66);cursor:default}
+.cert-badge span{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.06em;color:#efe8ff;text-align:center;padding:0 8px}
+.cert-item .cert-body{padding:14px 16px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.cert-item h4{margin:0;font-family:var(--body);font-weight:600;font-size:15px;line-height:1.35;text-wrap:balance}
+.cert-issuer{margin:0;font-size:13px;color:var(--muted)}
+.cert-more{display:grid;gap:28px;margin-top:32px}
+.cert-more[hidden]{display:none!important}
+.cert-toggle-row{display:flex;justify-content:center;margin-top:22px}
+.cert-toggle{min-height:44px}
+
+/* ---------- education extras ---------- */
+.edu-h{margin-top:22px}
+.edu-lead{margin:0;color:var(--muted);font-size:15px}
+.edu-lead b{color:var(--fg);font-weight:600}
+
+/* ---------- readable sizes everywhere ---------- */
+.fact dt,.tag,.cert-tag,.status,.j-when,.year-labels,.cert-group-head span,.kicker,.ask-note,.boot-skip,.satyr-sub{font-size:12px}
+.copy{min-height:40px;padding:8px 14px}
+.c-row{position:relative}
+.c-row a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.c-row .copy{position:relative;z-index:1}
+.c-row:hover{border-color:var(--line-strong)}
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width:900px){
+  .proj.feature{grid-template-columns:1fr}
+  .proj.feature .proj-visual{min-height:180px;height:180px;border-right:0;border-bottom:1px solid var(--line)}
+  .cert-list{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  section{padding-block:60px 4px;scroll-margin-top:78px}
+  h2{font-size:clamp(26px,7.2vw,34px);margin-bottom:10px}
+  .sub{font-size:15.5px;margin-bottom:24px}
+  .hero{padding-block:24px 40px}
+  .hero-title{margin-bottom:18px}
+  .lede{font-size:16px;margin-bottom:22px}
+  .bio{padding:22px}
+  .bio p{font-size:16px}
+  .bio .quote{font-size:19px;margin-bottom:14px}
+  .about-grid{gap:14px}
+  .about-grid .facts dl{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .about-grid .fact{padding:14px 16px!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+  .about-grid .fact:nth-child(2n){border-right:0!important}
+  .about-grid .fact:nth-last-child(-n+2){border-bottom:0!important}
+  .fact dd{font-size:15px}
+  .fact dd small{font-size:13px}
+  .proj-body{padding:20px}
+  .proj-body h3{font-size:18px;line-height:1.3}
+  .proj-cols{grid-template-columns:1fr;gap:16px}
+  .specs{gap:8px}
+  .specs li{padding:9px 10px}
+  .specs b{font-size:14px}
+  .specs span{font-size:12px}
+  .skills-grid{gap:14px}
+  .skill-group{padding:18px}
+  .skill-group h3{font-size:16px;margin-bottom:14px}
+  .pills{gap:8px}
+  .pill{font-size:14px;padding:7px 12px}
+  .cert-item{grid-template-columns:104px minmax(0,1fr);min-height:92px}
+  .cert-item .cert-thumb{min-height:92px}
+  .cert-badge span{font-size:14px}
+  .cert-item .cert-body{padding:12px 14px}
+  .cert-item h4{font-size:14.5px}
+  .journey{gap:12px}
+  .j-card{padding:16px 18px;gap:6px}
+  .j-card h3{font-size:16px}
+  .tl-item{padding:20px}
+  .tl-head h3{font-size:17px}
+  .contact{padding:22px;gap:24px}
+  .contact h2{font-size:clamp(28px,8vw,36px)}
+  .marquee{padding-block:12px}
+  .track span{font-size:14px}
+  footer{padding-block:48px 32px}
+}
+@media (max-width:440px){
+  .nav .mode-btn,.nav .nav-chat{width:40px;height:40px}
+  .nav .satyr-av{width:32px;height:32px}
+  .nav .btn{min-height:40px}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs li:nth-child(2){grid-column:span 2;order:-1}
+}
+@media (max-width:380px){
+  .about-grid .facts dl{grid-template-columns:1fr!important}
+  .about-grid .fact{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .about-grid .fact:last-child{border-bottom:0!important}
+  .cert-item{grid-template-columns:88px minmax(0,1fr)}
+}
+
+/* final phone polish */
+.c-row small,.field label,.me-photo figcaption span,.cert-thumb .zoom,.skill-group h3 span{font-size:12px}
+.c-row a,.c-row code{overflow-wrap:normal;word-break:normal}
+@media (max-width:720px){
+  .proj.feature .mono-badge{display:none}
+  .c-row{padding:12px 14px;gap:12px}
+  .c-row a{font-size:14.5px}
+  .c-row .icon-btn{width:40px;height:40px}
+  .skill-group{padding:16px}
+  .skill-group h3{margin-bottom:12px}
+  .pills{gap:6px}
+  .pill{font-size:13.5px;padding:6px 11px;gap:6px}
+  .pill i{width:5px;height:5px}
+}
+@media (max-width:380px){
+  .c-row .icon-btn{display:none}
+  .c-row a{font-size:14px}
+}
+/* contrast for small grey text */
+:root{--faint:#8a82a6}
+html[data-mode="light"]{--faint:#6e6690}
+
 /* reveal: only below-the-fold blocks, with a timed fallback */
 .js-reveal .reveal.pre{opacity:0;transform:translateY(28px)}
 .reveal{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -650,10 +767,10 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
       <a class="brand" href="#top"><span class="brand-mark">GC</span>Glyza Cortez</a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#journey">Journey</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#certificates">Certificates</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#journey">Journey</a></li>
         <li><a href="#education">Education</a></li>
       </ul>
       <button class="mode-btn" id="modeBtn" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Light mode">
@@ -680,10 +797,10 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
           <div class="role rise d3">
             <span class="slot" id="slot" aria-live="polite">
               <span class="in">Computer Engineer</span>
+              <span>Full-Stack Developer</span>
+              <span>AI &amp; Computer Vision</span>
+              <span>Embedded Systems</span>
               <span>Problem-Solver</span>
-              <span>AI Automation</span>
-              <span>Computer Vision</span>
-              <span>Full-Stack Builder</span>
             </span>
           </div>
           <p class="lede rise d4"><strong>Building Digital Bridges.</strong> I combine Full-Stack Engineering with AI-Assisted Development to build software that is secure and scalable.</p>
@@ -696,7 +813,7 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
               <a class="icon-btn" href="https://github.com/glyza-za" target="_blank" rel="noopener" aria-label="GitHub">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
               </a>
-              <a class="icon-btn" href="https://www.linkedin.com/in/glyzacortez" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <a class="icon-btn" href="https://www.linkedin.com/in/glyzascortez" target="_blank" rel="noopener" aria-label="LinkedIn">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
               </a>
             </div>
@@ -721,10 +838,10 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
               <div class="shell base">
                 <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
                 <div class="well">
-                  <button class="key k1" type="button" data-key="g" data-target="#about" data-title="About me" data-desc="A 4th-year Computer Engineering student at NU Laguna, building digital bridges between hardware, software and AI."><b>G</b><small>About</small></button>
-                  <button class="key k2" type="button" data-key="l" data-target="#projects" data-title="Selected work" data-desc="EVHUB, my solar charging capstone, plus GSC and LUMEN."><b>L</b><small>Projects</small></button>
-                  <button class="key k3" type="button" data-key="y" data-target="#certificates" data-title="Certificates" data-desc="15 certificates in AI, computer vision, cloud, security and networking from OpenCV University, TESDA and Datadog."><b>Y</b><small>Certs</small></button>
-                  <button class="key k4" type="button" data-key="z" data-target="#skills" data-title="Skills" data-desc="Python, C/C++, Java, JavaScript, PyTorch, TensorFlow, OpenCV, Next.js and more."><b>Z</b><small>Skills</small></button>
+                  <button class="key k1" type="button" data-key="g" data-target="#about" data-title="About me" data-desc="A 4th-year Computer Engineering student at NU Laguna, working across software, AI and hardware."><b>G</b><small>About</small></button>
+                  <button class="key k2" type="button" data-key="l" data-target="#projects" data-title="Selected work" data-desc="EVHUB, a solar-powered charging station for e-trikes and e-quads."><b>L</b><small>Projects</small></button>
+                  <button class="key k3" type="button" data-key="y" data-target="#certificates" data-title="Certificates" data-desc="Certifications in AI, cybersecurity and computer systems, including a TESDA NC II."><b>Y</b><small>Certs</small></button>
+                  <button class="key k4" type="button" data-key="z" data-target="#skills" data-title="Skills" data-desc="Python, Java, C/C++, JavaScript, OpenCV, TensorFlow, Raspberry Pi, ESP32 and more."><b>Z</b><small>Skills</small></button>
                   <button class="key k5" type="button" data-key="a" data-target="#education" data-title="Education" data-desc="BS Computer Engineering at National University – Laguna, Class of 2027."><b>A</b><small>Education</small></button>
                   <button class="key snd" type="button" id="sndKey" aria-pressed="false" aria-label="Key sounds"><i></i><small>Sound</small></button>
                   <button class="key wide" type="button" data-key="enter" data-target="#contact" data-title="Let's talk" data-desc="Open to internships and collaborations. Email glyzacortez27@gmail.com."><b>↵</b><small>Let's talk</small></button>
@@ -741,8 +858,8 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
 
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span>Full-stack engineering</span><span>AI-assisted development</span><span>AI automation</span><span>Computer vision</span><span>Python</span><span>Next.js</span><span>Computer systems</span><span>Problem-solving</span><span>Building digital bridges</span>
-    <span>Full-stack engineering</span><span>AI-assisted development</span><span>AI automation</span><span>Computer vision</span><span>Python</span><span>Next.js</span><span>Computer systems</span><span>Problem-solving</span><span>Building digital bridges</span>
+    <span>Full-stack development</span><span>AI &amp; computer vision</span><span>Embedded systems</span><span>Raspberry Pi</span><span>ESP32</span><span>Python</span><span>JavaScript</span><span>Hardware–software integration</span><span>Problem-solving</span>
+    <span>Full-stack development</span><span>AI &amp; computer vision</span><span>Embedded systems</span><span>Raspberry Pi</span><span>ESP32</span><span>Python</span><span>JavaScript</span><span>Hardware–software integration</span><span>Problem-solving</span>
   </div>
 </div>
 
@@ -753,9 +870,9 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
     <div class="about-grid">
       <article class="card bio reveal">
         <p class="quote">Building <em>digital bridges</em> between hardware, software and AI.</p>
-        <p>I'm a Computer Engineering student who uses full-stack engineering and AI-assisted development to build the future of software.</p>
-        <p>My background in computer systems helps me design well-optimized application architectures, and my experience with AI coding workflows lets me write secure, scalable software at a faster pace.</p>
-        <p>Outside class, I keep learning about AI: neural networks, deep learning and machine learning.</p>
+        <p>I'm a Computer Engineering student with a strong interest in software development, artificial intelligence and emerging technologies.</p>
+        <p>I work across full-stack development, machine learning and hardware–software integration, from web apps to Raspberry Pi and ESP32 systems.</p>
+        <p>I'm eager to keep growing my technical skills, gain industry experience and contribute to innovative, technology-driven projects.</p>
       </article>
       <figure class="card me-photo reveal">
         <img src="assets/glyza.webp" alt="Glyza Sophia D. Cortez" width="900" height="678" loading="lazy" decoding="async">
@@ -763,15 +880,147 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
       </figure>
       <aside class="card facts reveal" aria-label="Quick facts">
         <dl>
-          <div class="fact"><dt>Studying</dt><dd>BS Computer Engineering<small>National University – Laguna</small></dd></div>
-          <div class="fact"><dt>Year</dt><dd>4th year<small>Class of 2027</small></dd></div>
+          <div class="fact"><dt>Studying</dt><dd>BS Computer Engineering, 4th year<small>National University – Laguna · Class of 2027</small></dd></div>
           <div class="fact"><dt>Based in</dt><dd>San Pablo City<small>Laguna, Philippines</small></dd></div>
-          <div class="fact"><dt>Focus</dt><dd>AI, computer vision, full-stack</dd></div>
+          <div class="fact"><dt>Leadership</dt><dd>Third Year Batch Representative<small>ACES – NU Laguna, 2025–2026</small></dd></div>
+          <div class="fact"><dt>Focus</dt><dd>Software, AI and hardware–software integration</dd></div>
           <div class="fact"><dt>Looking for</dt><dd>Developer roles<small>and internships</small></dd></div>
           <div class="fact"><dt>Languages</dt><dd>English, Filipino<small>and a little Finnish (Suomi)</small></dd></div>
         </dl>
       </aside>
     </div>
+  </section>
+
+  <section id="projects">
+    <p class="kicker">Projects</p>
+    <h2 class="reveal">What I'm building</h2>
+    <p class="sub reveal">My capstone project, from the hardware to the software.</p>
+    <div class="proj-grid">
+      <article class="card proj feature reveal">
+        <div class="proj-visual"><canvas data-art="evhub" aria-hidden="true"></canvas><span class="mono-badge">EVHUB</span></div>
+        <div class="proj-body">
+          <span class="status">Capstone project</span>
+          <h3>EVHUB: Solar-Powered Charging Station for E-Trikes and E-Quads</h3>
+          <p>A solar-powered charging station for electric vehicles in Barangay Milagrosa. It supports KUDA and NWOW e-trike and e-quad models.</p>
+          <ul class="specs" aria-label="Station details">
+            <li><b>3</b><span>charging ports</span></li>
+            <li><b>48 · 51.2 · 60 V</b><span>one voltage per port</span></li>
+            <li><b>Solar</b><span>powered</span></li>
+          </ul>
+          <div class="proj-cols">
+            <div>
+              <h4>How it works</h4>
+              <ul class="ticks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Users register and reserve a port by scanning a QR code</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>They monitor their charging from their phone</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Administrators manage the station through a dashboard</li>
+              </ul>
+            </div>
+            <div>
+              <h4>My contribution</h4>
+              <ul class="ticks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Integrated the ESP32, Raspberry Pi 5, relay board and charging module into one system</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Developed the full-stack software</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">C++ (ESP32 firmware)</span><span class="tag">Raspberry Pi 5</span><span class="tag">USB Serial (JSON)</span><span class="tag">Vercel</span><span class="tag">Git/GitHub</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="kicker">Skills</p>
+    <h2 class="reveal">What I bring</h2>
+    <div class="skills-grid">
+      <div class="card skill-group reveal">
+        <h3>Programming languages <span>CODE</span></h3>
+        <div class="pills">
+          <span class="pill"><i></i>Python</span>
+          <span class="pill"><i></i>Java</span>
+          <span class="pill"><i></i>C / C++</span>
+          <span class="pill"><i></i>JavaScript</span>
+          <span class="pill"><i></i>TypeScript</span>
+          <span class="pill"><i></i>HTML5</span>
+          <span class="pill"><i></i>CSS3</span>
+          <span class="pill"><i></i>SQL</span>
+        </div>
+      </div>
+      <div class="card skill-group reveal">
+        <h3>Software development <span>WEB</span></h3>
+        <div class="pills">
+          <span class="pill"><i></i>Full-stack development</span>
+          <span class="pill"><i></i>Web application development</span>
+          <span class="pill"><i></i>Responsive web design</span>
+          <span class="pill"><i></i>REST API integration</span>
+          <span class="pill"><i></i>Software design</span>
+        </div>
+      </div>
+      <div class="card skill-group reveal">
+        <h3>AI &amp; computer vision <span>MODELS</span></h3>
+        <div class="pills">
+          <span class="pill"><i></i>Artificial intelligence</span>
+          <span class="pill"><i></i>Machine learning</span>
+          <span class="pill"><i></i>Deep learning</span>
+          <span class="pill"><i></i>Computer vision</span>
+          <span class="pill"><i></i>Image processing</span>
+          <span class="pill"><i></i>OpenCV</span>
+          <span class="pill"><i></i>TensorFlow</span>
+          <span class="pill"><i></i>Keras</span>
+        </div>
+      </div>
+      <div class="card skill-group reveal">
+        <h3>Hardware &amp; embedded systems <span>DEVICES</span></h3>
+        <div class="pills">
+          <span class="pill"><i></i>Embedded systems</span>
+          <span class="pill"><i></i>Microcontroller programming</span>
+          <span class="pill"><i></i>Raspberry Pi</span>
+          <span class="pill"><i></i>ESP32</span>
+          <span class="pill"><i></i>Arduino</span>
+          <span class="pill"><i></i>IoT</span>
+          <span class="pill"><i></i>Hardware–software integration</span>
+        </div>
+      </div>
+      <div class="card skill-group reveal">
+        <h3>Tools &amp; technologies <span>STACK</span></h3>
+        <div class="pills">
+          <span class="pill"><i></i>Git</span>
+          <span class="pill"><i></i>GitHub</span>
+          <span class="pill"><i></i>VS Code</span>
+          <span class="pill"><i></i>PyCharm</span>
+          <span class="pill"><i></i>Verilog</span>
+          <span class="pill"><i></i>React</span>
+          <span class="pill"><i></i>Tailwind CSS</span>
+          <span class="pill"><i></i>Node.js</span>
+          <span class="pill"><i></i>MySQL</span>
+          <span class="pill"><i></i>Vercel</span>
+          <span class="pill"><i></i>Netlify</span>
+          <span class="pill"><i></i>Figma</span>
+        </div>
+      </div>
+      <div class="card skill-group reveal">
+        <h3>Core competencies <span>STRENGTHS</span></h3>
+        <div class="pills">
+          <span class="pill"><i></i>Problem-solving</span>
+          <span class="pill"><i></i>Analytical thinking</span>
+          <span class="pill"><i></i>System development</span>
+          <span class="pill"><i></i>Technical troubleshooting</span>
+          <span class="pill"><i></i>Research and development</span>
+          <span class="pill"><i></i>Team collaboration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <p class="kicker">Certificates</p>
+    <h2 class="reveal">Credentials &amp; certifications</h2>
+    <p class="sub reveal">The certifications on my resume, from AI and cybersecurity to a TESDA National Certificate II. Tap a certificate to see it full size.</p>
+    <div class="cert-list" id="certFeatured"></div>
+    <div class="cert-more" id="certMore" hidden></div>
+    <div class="cert-toggle-row"><button class="btn btn-ghost cert-toggle" id="certToggle" type="button" aria-expanded="false" aria-controls="certMore">Show all certificates</button></div>
+    <dialog class="cert-dialog" id="certDialog" aria-label="Certificate preview"><button class="dlg-close" type="button" aria-label="Close">✕</button><img id="certDialogImg" alt=""><p id="certDialogCap"></p></dialog>
   </section>
 
   <section id="journey">
@@ -790,46 +1039,28 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
       <li class="j-item">
         <span class="j-dot" aria-hidden="true"></span>
         <div class="card j-card">
-          <time class="j-when">Mar 2026</time>
-          <h3>Python with a perfect score</h3>
-          <p>Certificate of Excellence in Python for Beginners (100%), then the TensorFlow Keras Bootcamp at OpenCV University.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span></div>
+          <time class="j-when">2025 – 2026</time>
+          <h3>Third Year Batch Representative</h3>
+          <p>Represented my batch in the Association of Computer Engineering Students (ACES) at NU Laguna.</p>
+          <div class="tags"><span class="tag">Leadership</span></div>
         </div>
       </li>
       <li class="j-item">
         <span class="j-dot" aria-hidden="true"></span>
         <div class="card j-card">
-          <time class="j-when">May 2026</time>
-          <h3>Deep learning and computer vision</h3>
-          <p>Completed the OpenCV Bootcamp and the PyTorch Bootcamp.</p>
-          <div class="tags"><span class="tag">OpenCV</span><span class="tag">PyTorch</span></div>
+          <time class="j-when">Mar – Aug 2026</time>
+          <h3>AI and computer vision</h3>
+          <p>OpenCV University bootcamps in Python, TensorFlow Keras, OpenCV, PyTorch and Vision Language Models.</p>
+          <div class="tags"><span class="tag">TensorFlow</span><span class="tag">OpenCV</span><span class="tag">VLM</span></div>
         </div>
       </li>
       <li class="j-item">
         <span class="j-dot" aria-hidden="true"></span>
         <div class="card j-card">
-          <time class="j-when">Aug 2026</time>
-          <h3>Vision language models</h3>
-          <p>Finished the Vision Language Models (VLM) Bootcamp, combining images and language in one model.</p>
-          <div class="tags"><span class="tag">VLM</span></div>
-        </div>
-      </li>
-      <li class="j-item">
-        <span class="j-dot" aria-hidden="true"></span>
-        <div class="card j-card">
-          <time class="j-when">Sep 2026</time>
-          <h3>Networks, servers and security</h3>
-          <p>Three TESDA courses on computer networks, servers and systems, plus four Datadog courses on Cloud SIEM, incident management and logs.</p>
-          <div class="tags"><span class="tag">Networking</span><span class="tag">Cloud SIEM</span></div>
-        </div>
-      </li>
-      <li class="j-item">
-        <span class="j-dot" aria-hidden="true"></span>
-        <div class="card j-card">
-          <time class="j-when">Oct 2026</time>
-          <h3>Cloud and AI fundamentals</h3>
-          <p>TESDA courses on Azure AI Fundamentals, Microsoft security and identity, and AWS AI Practitioner.</p>
-          <div class="tags"><span class="tag">Azure</span><span class="tag">AWS</span></div>
+          <time class="j-when">Sep – Oct 2026</time>
+          <h3>Cloud, security and systems</h3>
+          <p>TESDA courses on Azure AI Fundamentals and Microsoft security, plus Datadog courses on cloud security and monitoring.</p>
+          <div class="tags"><span class="tag">Azure</span><span class="tag">Cybersecurity</span></div>
         </div>
       </li>
       <li class="j-item j-now">
@@ -837,8 +1068,8 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
         <div class="card j-card">
           <time class="j-when">Now</time>
           <h3>Building EVHUB</h3>
-          <p>Writing the software for our solar-powered e-trike and e-quad charging station, running on a Raspberry Pi.</p>
-          <span class="status">Capstone · In progress</span>
+          <p>Integrating the ESP32, Raspberry Pi 5, relay board and charging module, and developing the full-stack software for our capstone.</p>
+          <span class="status">Capstone project</span>
         </div>
       </li>
       <li class="j-item j-future">
@@ -852,142 +1083,6 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
     </ol>
   </section>
 
-  <section id="projects">
-    <p class="kicker">Projects</p>
-    <h2 class="reveal">Things I'm building</h2>
-    <p class="sub reveal">My capstone thesis and the web apps I've built.</p>
-    <div class="proj-grid">
-      <article class="card proj feature reveal">
-        <div class="proj-visual"><canvas data-art="evhub" aria-hidden="true"></canvas><span class="mono-badge">EVHUB</span></div>
-        <div class="proj-body">
-          <span class="status">Capstone thesis · In progress</span>
-          <h3>EVHUB: Solar-Powered Charging Station for E-Trikes and E-Quads</h3>
-          <p>A charging station for electric tricycles and quadricycles that runs on solar power. It combines hardware and software, and is our team's capstone thesis at National University – Laguna.</p>
-          <p class="role-line"><b>My role:</b> I built the station's software, which runs on a Raspberry Pi.</p>
-          <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">Raspberry Pi OS</span><span class="tag">Solar charging</span><span class="tag">Hardware + software</span></div>
-          <p class="soon">Screenshots and technical details coming soon.</p>
-        </div>
-      </article>
-      <article class="card proj reveal">
-        <div class="proj-visual shot has-preview" data-preview><img src="assets/gsc.webp" alt="Screenshot of the GSC budget card showing money left to spend this week" width="900" height="537" loading="lazy" style="object-position:50% 38%"><video muted loop playsinline preload="none" poster="assets/gsc.webp" aria-hidden="true" tabindex="-1"><source src="assets/gsc-preview.webm" type="video/webm"><source src="assets/gsc-preview.mp4" type="video/mp4"></video><span class="preview-chip" aria-hidden="true"><i></i><em class="pc-idle">Hover to preview</em><em class="pc-live">Live preview</em></span></div>
-        <div class="proj-body">
-          <h3>GSC</h3>
-          <p>A budget planner for a day, a week or a month. List what you need to buy with prices, tick items off as you buy them, and GSC shows what's left and how much you can spend each day. Everything is saved on your device.</p>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Vite</span><span class="tag">localStorage</span><span class="tag">Netlify</span></div>
-          <details class="case">
-            <summary>Project details</summary>
-            <dl>
-              <dt>The problem</dt>
-              <dd>A short-term budget means doing the maths every time you shop: what's already spent, what's still on the list, and how much is left for each remaining day.</dd>
-              <dt>What it does</dt>
-              <dd><ul>
-                <li>Set a budget for a day, a week, a month or a set number of days</li>
-                <li>Add items with quantity and price; GSC totals the list and checks that it fits</li>
-                <li>Tick items off as you buy them and log any other spending</li>
-                <li>Shows what's left and a daily spending amount that updates by itself</li>
-                <li>Data stays on the device, so there's no account to create</li>
-              </ul></dd>
-            </dl>
-          </details>
-          <div class="links">
-            <a href="https://yusuanc.netlify.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Live site</a>
-            <span class="private" title="The source code is in a private GitHub repository"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo · code walkthrough on request</span>
-          </div>
-        </div>
-      </article>
-      <article class="card proj reveal">
-        <div class="proj-visual shot has-preview" data-preview><img src="assets/lumen.webp" alt="Screenshot of the LUMEN achievement jar app" width="900" height="514" loading="lazy"><video muted loop playsinline preload="none" poster="assets/lumen.webp" aria-hidden="true" tabindex="-1"><source src="assets/lumen-preview.webm" type="video/webm"><source src="assets/lumen-preview.mp4" type="video/mp4"></video><span class="preview-chip" aria-hidden="true"><i></i><em class="pc-idle">Hover to preview</em><em class="pc-live">Live preview</em></span></div>
-        <div class="proj-body">
-          <h3>LUMEN</h3>
-          <p>An achievement jar for every win, big or tiny. Each win you log drops into the jar as a star, and a weekly tracker, all-time stats and a daily quote keep you going. Everything is saved in your browser, so there's no sign-up.</p>
-          <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">localStorage</span><span class="tag">Netlify</span></div>
-          <details class="case">
-            <summary>Project details</summary>
-            <dl>
-              <dt>The problem</dt>
-              <dd>Small wins are easy to forget. LUMEN gives them a place to land, so progress stays visible on the days it doesn't feel like it.</dd>
-              <dt>What it does</dt>
-              <dd><ul>
-                <li>Add a win and it drops into the jar as a star</li>
-                <li>Weekly tracker with wins per day and a 7-day streak bar</li>
-                <li>All-time and best-day stats</li>
-                <li>A daily quote, with a button to pick another</li>
-                <li>The Log: a list of every past win</li>
-                <li>Personal greeting; everything is saved in the browser</li>
-              </ul></dd>
-            </dl>
-          </details>
-          <div class="links">
-            <a href="https://luuumen.netlify.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Live site</a>
-            <span class="private" title="The source code is in a private GitHub repository"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo · code walkthrough on request</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="certificates">
-    <p class="kicker">Certificates</p>
-    <h2 class="reveal">Credentials &amp; certifications</h2>
-    <p class="sub reveal">Fifteen completed courses in AI, computer vision, cloud, cybersecurity and networking. Click a certificate to see it full size.</p>
-    <div class="cert-wrap" id="certGrid"></div>
-    <dialog class="cert-dialog" id="certDialog" aria-label="Certificate preview"><button class="dlg-close" type="button" aria-label="Close">✕</button><img id="certDialogImg" alt=""><p id="certDialogCap"></p></dialog>
-  </section>
-
-  <section id="skills">
-    <p class="kicker">Skills</p>
-    <h2 class="reveal">What I bring</h2>
-    <div class="skills-grid">
-      <div class="card skill-group reveal">
-        <h3>Languages <span>CODE</span></h3>
-        <div class="pills">
-          <span class="pill"><i></i>Python</span>
-          <span class="pill"><i></i>C / C++</span>
-          <span class="pill"><i></i>Java</span>
-          <span class="pill"><i></i>JavaScript</span>
-          <span class="pill"><i></i>HTML / CSS</span>
-        </div>
-      </div>
-      <div class="card skill-group reveal">
-        <h3>AI &amp; ML <span>MODELS</span></h3>
-        <div class="pills">
-          <span class="pill"><i></i>PyTorch</span>
-          <span class="pill"><i></i>TensorFlow / Keras</span>
-          <span class="pill"><i></i>OpenCV</span>
-          <span class="pill"><i></i>Computer vision</span>
-          <span class="pill"><i></i>Vision language models</span>
-          <span class="pill"><i></i>AI-assisted coding</span>
-          <span class="pill"><i></i>AI automation</span>
-        </div>
-      </div>
-      <div class="card skill-group reveal">
-        <h3>Web, cloud &amp; systems <span>STACK</span></h3>
-        <div class="pills">
-          <span class="pill"><i></i>Next.js</span>
-          <span class="pill"><i></i>Node.js</span>
-          <span class="pill"><i></i>Supabase</span>
-          <span class="pill"><i></i>Vercel</span>
-          <span class="pill"><i></i>Netlify</span>
-          <span class="pill"><i></i>Git / GitHub</span>
-          <span class="pill"><i></i>Linux</span>
-          <span class="pill"><i></i>VS Code</span>
-          <span class="pill"><i></i>Figma</span>
-          <span class="pill"><i></i>Networking &amp; servers</span>
-        </div>
-      </div>
-      <div class="card skill-group reveal">
-        <h3>Strengths <span>SOFT SKILLS</span></h3>
-        <div class="pills">
-          <span class="pill"><i></i>Critical thinking</span>
-          <span class="pill"><i></i>Problem-solving</span>
-          <span class="pill"><i></i>Hardworking</span>
-          <span class="pill"><i></i>Adaptability</span>
-          <span class="pill"><i></i>Creativity</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="education">
     <p class="kicker">Education</p>
     <h2 class="reveal">Where I'm learning</h2>
@@ -995,13 +1090,17 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
       <article class="card tl-item reveal">
         <div class="tl-head">
           <h3>Bachelor of Science in Computer Engineering</h3>
-          <span class="when">2023 — 2027</span>
+          <span class="when">2023 – 2027 (expected)</span>
         </div>
         <p>National University – Laguna</p>
         <div class="year-bar" aria-label="Currently in 4th year of 4">
           <div class="done"></div><div class="done"></div><div class="done"></div><div class="now" style="--fill:35%"></div>
         </div>
         <div class="year-labels"><span>1st year</span><span>2nd year</span><span>3rd year</span><span>4th year · now</span></div>
+        <h4 class="edu-h">Relevant coursework</h4>
+        <div class="tags"><span class="tag">Microprocessors</span><span class="tag">Embedded Systems</span><span class="tag">Feedback and Control Systems</span><span class="tag">Computer Vision</span><span class="tag">Machine Learning</span><span class="tag">Software Engineering</span><span class="tag">Computer Systems and Architecture</span><span class="tag">Programming</span></div>
+        <h4 class="edu-h">Leadership</h4>
+        <p class="edu-lead"><b>Third Year Batch Representative</b> · Association of Computer Engineering Students (ACES) – NU Laguna · 2025 – 2026</p>
       </article>
     </div>
   </section>
@@ -1024,7 +1123,7 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
         </div>
         <div class="c-row">
           <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></span>
-          <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/glyzacortez" target="_blank" rel="noopener">linkedin.com/in/glyzacortez</a></div>
+          <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/glyzascortez" target="_blank" rel="noopener">linkedin.com/in/glyzascortez</a></div>
         </div>
         <div class="c-row">
           <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>
@@ -1083,60 +1182,61 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Certificates ---------- */
+  // f: 1 = on the resume (shown first). badge: issuer tile for certificates without an image yet.
   var CERTS = [
-    { group:"OpenCV University", title:"Vision Language Models (VLM) Bootcamp", date:"Aug 9, 2026", code:"61cba13ca9e2438ab46bac8b7ecd0519", tag:"AI \u00b7 Vision", img:"T11" },
-    { group:"OpenCV University", title:"PyTorch Bootcamp", date:"May 14, 2026", code:"33f227ced3384c148f999fa4832ee94d", tag:"Deep learning", img:"T13" },
-    { group:"OpenCV University", title:"OpenCV Bootcamp", date:"May 10, 2026", code:"d863a3c12e4e455eb94b819b24610bb1", tag:"Computer vision", img:"T12" },
-    { group:"OpenCV University", title:"TensorFlow Keras Bootcamp", date:"Mar 21, 2026", code:"ecb825f0e82e4921bc103f996789fc08", tag:"Deep learning", img:"T14" },
-    { group:"OpenCV University", title:"Python for Beginners \u00b7 Certificate of Excellence", date:"Mar 11, 2026", code:"0a23f1f7fa3643708a6d5efff19e9066", tag:"Python \u00b7 100%", img:"T15" },
-    { group:"TESDA Online Program", title:"Microsoft Artificial Intelligence Course: Azure AI Fundamentals", date:"Oct 17, 2026", code:"46K2Zozv3D", tag:"AI", img:"T1" },
-    { group:"TESDA Online Program", title:"Microsoft Cybersecurity Course: Security, Compliance, and Identity Fundamentals", date:"Oct 17, 2026", code:"u1cGw97URa", tag:"Security", img:"T2" },
-    { group:"TESDA Online Program", title:"AWS Certified AI Practitioner (AIF-C01) Course", date:"Oct 17, 2026", code:"3sIbgg1KQe", tag:"Cloud \u00b7 AI", img:"T3" },
-    { group:"TESDA Online Program", title:"Setting Up Computer Networks", date:"Sep 20, 2026", code:"rfx0pgzW3Y", tag:"Networking", img:"T10" },
-    { group:"TESDA Online Program", title:"Setting Up Computer Servers", date:"Sep 20, 2026", code:"uxgDAjYA9w", tag:"Servers", img:"T9" },
-    { group:"TESDA Online Program", title:"Maintaining Computer Systems and Networks", date:"Sep 20, 2026", code:"YYGBiPy05J", tag:"Systems", img:"T8" },
-    { group:"Datadog Learning Center", title:"Detect and Investigate Threats with Cloud SIEM", date:"Sep 24, 2026", code:"bvxynlqmzz", tag:"Security", img:"T6" },
-    { group:"Datadog Learning Center", title:"Write Custom Cloud SIEM Detection Rules", date:"Sep 24, 2026", code:"lrfptvbepo", tag:"Security", img:"T4" },
-    { group:"Datadog Learning Center", title:"Getting Started with Incident Management", date:"Sep 24, 2026", code:"nlcmlggylu", tag:"Ops", img:"T5" },
-    { group:"Datadog Learning Center", title:"Getting Started with Log Explorer", date:"Sep 24, 2026", code:"zzupjthfrs", tag:"Observability", img:"T7" }
+    { f:1, group:"TESDA", issuer:"TESDA Online Program", title:"Microsoft Artificial Intelligence Course: Azure AI Fundamentals", date:"Oct 2026", code:"46K2Zozv3D", tag:"AI", img:"assets/cert-01.webp" },
+    { f:1, group:"TESDA", issuer:"TESDA Online Program", title:"Microsoft Cybersecurity Course: Security, Compliance, and Identity Fundamentals", date:"Oct 2026", code:"u1cGw97URa", tag:"Cybersecurity", img:"assets/cert-02.webp" },
+    { f:1, group:"Cisco", issuer:"Cisco", title:"Introduction to Modern AI", tag:"AI", badge:"CISCO" },
+    { f:1, group:"OpenCV University", issuer:"OpenCV University", title:"Vision Language Models (VLM) Bootcamp", date:"Aug 2026", code:"61cba13ca9e2438ab46bac8b7ecd0519", tag:"AI · Vision", img:"assets/cert-11.webp" },
+    { f:1, group:"OpenCV University", issuer:"OpenCV University", title:"TensorFlow Keras Bootcamp", date:"Mar 2026", code:"ecb825f0e82e4921bc103f996789fc08", tag:"Deep learning", img:"assets/cert-14.webp" },
+    { f:1, group:"PMI", issuer:"Project Management Institute", title:"Generative AI for Project Managers", tag:"Generative AI", badge:"PMI" },
+    { f:1, group:"Safety", issuer:"5M Consultancy and Safety Services", title:"Basic Occupational Safety and Health", tag:"Safety", badge:"OSH" },
+    { f:1, group:"TESDA", issuer:"TESDA", title:"National Certificate II in Computer Systems Servicing", tag:"National Certificate", badge:"NC II" },
+    { group:"OpenCV University", issuer:"OpenCV University", title:"PyTorch Bootcamp", date:"May 2026", code:"33f227ced3384c148f999fa4832ee94d", tag:"Deep learning", img:"assets/cert-13.webp" },
+    { group:"OpenCV University", issuer:"OpenCV University", title:"OpenCV Bootcamp", date:"May 2026", code:"d863a3c12e4e455eb94b819b24610bb1", tag:"Computer vision", img:"assets/cert-12.webp" },
+    { group:"OpenCV University", issuer:"OpenCV University", title:"Python for Beginners · Certificate of Excellence (100%)", date:"Mar 2026", code:"0a23f1f7fa3643708a6d5efff19e9066", tag:"Python", img:"assets/cert-15.webp" },
+    { group:"TESDA Online Program", issuer:"TESDA Online Program", title:"AWS Certified AI Practitioner (AIF-C01) Course", date:"Oct 2026", code:"3sIbgg1KQe", tag:"Cloud · AI", img:"assets/cert-03.webp" },
+    { group:"TESDA Online Program", issuer:"TESDA Online Program", title:"Setting Up Computer Networks", date:"Sep 2026", code:"rfx0pgzW3Y", tag:"Networking", img:"assets/cert-10.webp" },
+    { group:"TESDA Online Program", issuer:"TESDA Online Program", title:"Setting Up Computer Servers", date:"Sep 2026", code:"uxgDAjYA9w", tag:"Servers", img:"assets/cert-09.webp" },
+    { group:"TESDA Online Program", issuer:"TESDA Online Program", title:"Maintaining Computer Systems and Networks", date:"Sep 2026", code:"YYGBiPy05J", tag:"Systems", img:"assets/cert-08.webp" },
+    { group:"Datadog Learning Center", issuer:"Datadog Learning Center", title:"Detect and Investigate Threats with Cloud SIEM", date:"Sep 2026", code:"bvxynlqmzz", tag:"Security", img:"assets/cert-06.webp" },
+    { group:"Datadog Learning Center", issuer:"Datadog Learning Center", title:"Write Custom Cloud SIEM Detection Rules", date:"Sep 2026", code:"lrfptvbepo", tag:"Security", img:"assets/cert-04.webp" },
+    { group:"Datadog Learning Center", issuer:"Datadog Learning Center", title:"Getting Started with Incident Management", date:"Sep 2026", code:"nlcmlggylu", tag:"Operations", img:"assets/cert-05.webp" },
+    { group:"Datadog Learning Center", issuer:"Datadog Learning Center", title:"Getting Started with Log Explorer", date:"Sep 2026", code:"zzupjthfrs", tag:"Monitoring", img:"assets/cert-07.webp" }
   ];
-  var IMGS = {
-    T1:"assets/cert-01.webp",
-    T2:"assets/cert-02.webp",
-    T3:"assets/cert-03.webp",
-    T4:"assets/cert-04.webp",
-    T5:"assets/cert-05.webp",
-    T6:"assets/cert-06.webp",
-    T7:"assets/cert-07.webp",
-    T8:"assets/cert-08.webp",
-    T9:"assets/cert-09.webp",
-    T10:"assets/cert-10.webp",
-    T11:"assets/cert-11.webp",
-    T12:"assets/cert-12.webp",
-    T13:"assets/cert-13.webp",
-    T14:"assets/cert-14.webp",
-    T15:"assets/cert-15.webp"
-  };
-  var grid = document.getElementById('certGrid');
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var groups = [], byGroup = {};
-  CERTS.forEach(function(c, i){ c.i = i; if (!byGroup[c.group]) { byGroup[c.group] = []; groups.push(c.group); } byGroup[c.group].push(c); });
-  var html = '';
-  groups.forEach(function(g){
-    var list = byGroup[g];
-    html += '<div class="cert-group"><div class="cert-group-head"><h3>' + esc(g) + '</h3><span>' + list.length + (list.length === 1 ? ' certificate' : ' certificates') + '</span></div><div class="cert-row cols-' + (list.length === 5 ? 5 : list.length % 3 === 0 ? 3 : list.length % 4 === 0 ? 4 : list.length % 2 === 0 ? 2 : 3) + '">';
-    list.forEach(function(c){
-      html += '<article class="card cert reveal"><button class="cert-thumb" type="button" data-i="' + c.i + '" aria-label="View certificate: ' + esc(c.title) + '"><img src="' + IMGS[c.img] + '" alt="" width="640" height="453" loading="lazy" decoding="async"><span class="zoom">View</span></button>' +
-        '<div class="cert-body"><span class="cert-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><div class="meta"><span>' + esc(c.date) + '</span><span title="Certificate ID ' + esc(c.code) + '">ID ' + esc(c.code.length > 12 ? c.code.slice(0, 10) + '…' : c.code) + '</span></div></div></article>';
-    });
-    html += '</div></div>';
+  function certCard(c, i, reveal){
+    var thumb = c.img
+      ? '<button class="cert-thumb" type="button" data-i="' + i + '" aria-label="View certificate: ' + esc(c.title) + '"><img src="' + c.img + '" alt="" width="640" height="453" loading="lazy" decoding="async"><span class="zoom">View</span></button>'
+      : '<div class="cert-thumb cert-badge" aria-hidden="true"><span>' + esc(c.badge) + '</span></div>';
+    return '<article class="card cert-item' + (reveal ? ' reveal' : '') + '">' + thumb +
+      '<div class="cert-body"><span class="cert-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4>' +
+      '<p class="cert-issuer">' + esc(c.issuer) + (c.date ? ' · ' + esc(c.date) : '') + '</p></div></article>';
+  }
+  var featured = document.getElementById('certFeatured'), more = document.getElementById('certMore'), toggle = document.getElementById('certToggle');
+  var fh = '', groups = [], byGroup = {}, extra = 0;
+  CERTS.forEach(function(c, i){
+    if (c.f) { fh += certCard(c, i, true); return; }
+    extra++;
+    if (!byGroup[c.group]) { byGroup[c.group] = []; groups.push(c.group); }
+    byGroup[c.group].push(certCard(c, i, false));
   });
-  grid.innerHTML = html;
+  featured.innerHTML = fh;
+  more.innerHTML = groups.map(function(g){
+    var n = byGroup[g].length;
+    return '<div class="cert-group"><div class="cert-group-head"><h3>' + esc(g) + '</h3><span>' + n + (n === 1 ? ' certificate' : ' certificates') + '</span></div><div class="cert-list">' + byGroup[g].join('') + '</div></div>';
+  }).join('');
+  var label = function(){ return more.hidden ? 'Show ' + extra + ' more certificates' : 'Show fewer certificates'; };
+  toggle.textContent = label();
+  toggle.addEventListener('click', function(){
+    more.hidden = !more.hidden; toggle.setAttribute('aria-expanded', String(!more.hidden)); toggle.textContent = label();
+    if (more.hidden) document.getElementById('certificates').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  });
   var dlg = document.getElementById('certDialog'), dImg = document.getElementById('certDialogImg'), dCap = document.getElementById('certDialogCap');
-  grid.addEventListener('click', function(e){
-    var btn = e.target.closest('.cert-thumb'); if (!btn) return;
+  document.getElementById('certificates').addEventListener('click', function(e){
+    var btn = e.target.closest('.cert-thumb[data-i]'); if (!btn) return;
     var c = CERTS[+btn.dataset.i];
-    dImg.src = IMGS[c.img]; dImg.alt = c.title + ' certificate'; dCap.textContent = c.title + ' · ' + c.group + ' · ' + c.date + ' · ID ' + c.code;
+    dImg.src = c.img; dImg.alt = c.title + ' certificate'; dCap.textContent = c.title + ' · ' + c.issuer + (c.date ? ' · ' + c.date : '') + (c.code ? ' · ID ' + c.code : '');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
   dlg.addEventListener('click', function(e){ if (e.target === dlg || e.target.closest('.dlg-close')) dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
@@ -1553,9 +1653,10 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
     var lines = [
       ['GLYZA.OS v4.0 · BS Computer Engineering, NU Laguna', ''],
       ['loading languages: python · c++ · java · javascript', 'ok'],
-      ['loading models: pytorch · tensorflow · opencv', 'ok'],
-      ['mounting projects: EVHUB, GSC, LUMEN', 'ok'],
-      ['verifying certificates: 15 found', 'ok'],
+      ['loading models: tensorflow · keras · opencv', 'ok'],
+      ['mounting hardware: raspberry pi 5 · esp32', 'ok'],
+      ['mounting project: EVHUB', 'ok'],
+      ['verifying certifications: 8 on resume', 'ok'],
       ['starting keypad interface', 'ok'],
       ['ready. Building digital bridges.', '']
     ];
@@ -1667,14 +1768,17 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
       { id:'hello', k:['hi','hello','hey','good morning','good afternoon','good evening','kumusta','musta'],
         a:'Hi! I am Satyr, Glyza\'s Assistant. Ask me about her projects, skills, certificates, education or how to reach her.' },
       { id:'who', k:['who','about','yourself','introduce','glyza','tell me','background','summary','her','she'], chip:'Who is Glyza?',
-        a:'Glyza Sophia D. Cortez is a <b>4th-year Computer Engineering student</b> at National University – Laguna. She builds software with full-stack engineering and AI-assisted development, and has been studying AI and computer vision through OpenCV University bootcamps.',
+        a:'Glyza Sophia D. Cortez is a <b>4th-year Computer Engineering student</b> at National University – Laguna, with a strong interest in software development, artificial intelligence and emerging technologies. She works across full-stack development, machine learning and hardware–software integration.',
         act:[['About','#about']] },
       { id:'projects', k:['project','projects','built','build','made','work','apps','portfolio'], chip:'What has she built?',
-        a:'Her capstone, <b>EVHUB</b>, a solar-powered charging station for e-trikes and e-quads (she built the software), plus two live web apps:<ul><li><b>GSC</b>: a budget planner for a day, week or month that shows what\'s left and how much you can spend per day.</li><li><b>LUMEN</b>: an achievement jar where every win you log becomes a star.</li></ul>',
-        act:[['See projects','#projects'],['Open GSC','https://yusuanc.netlify.app/'],['Open LUMEN','https://luuumen.netlify.app/']] },
-      { id:'evhub', k:['evhub','ev hub','capstone','thesis','solar','charging','charger','e-trike','etrike','e trike','e-quad','equad','raspberry','pi','hardware'], chip:'Her capstone?',
-        a:'Glyza\'s capstone thesis is <b>EVHUB</b>, a solar-powered charging station for e-trikes and e-quads. It combines hardware and software, and <b>Glyza built the software</b>, which runs on a Raspberry Pi. It\'s still in progress.',
+        a:'Her main project is her capstone, <b>EVHUB</b>: a solar-powered charging station for e-trikes and e-quads. She integrated the ESP32, Raspberry Pi 5, relay board and charging module into one system, and developed the full-stack software.',
         act:[['See EVHUB','#projects']] },
+      { id:'evhub', k:['evhub','ev hub','capstone','thesis','solar','charging','charger','e-trike','etrike','e trike','e-quad','equad','kuda','nwow','milagrosa','qr'], chip:'Her capstone?',
+        a:'<b>EVHUB</b> is a solar-powered charging station for e-trikes and e-quads in Barangay Milagrosa. It has three ports (48 V, 51.2 V and 60 V) and supports KUDA and NWOW models. Users register, reserve a port by scanning a QR code and monitor charging from their phone; administrators manage the station through a dashboard.<ul><li>Glyza integrated the ESP32, Raspberry Pi 5, relay board and charging module into one system</li><li>She developed the full-stack software</li></ul>',
+        act:[['See EVHUB','#projects']] },
+      { id:'hw', k:['hardware','embedded','esp32','arduino','microcontroller','iot','raspberry','pi','circuit','firmware'],
+        a:'Glyza works with <b>embedded systems</b>: microcontroller programming, Raspberry Pi, ESP32, Arduino and IoT. In EVHUB she connected an ESP32, a Raspberry Pi 5, a relay board and a charging module into one working system.',
+        act:[['See EVHUB','#projects'],['Skills','#skills']] },
       { id:'hobby', k:['hobby','hobbies','free time','spare time','interest','interests','fun','passion','enjoy','like to do'], chip:'Hobbies?',
         a:'In her free time Glyza keeps learning about <b>AI</b>: neural networks, deep learning and machine learning.' },
       { id:'spoken', k:['speak','spoken','fluent','filipino','tagalog','english','finnish','suomi','foreign'],
@@ -1682,35 +1786,32 @@ html[data-mode="light"] .mode-btn .i-moon{transform:translateY(-130%) rotate(90d
       { id:'role', k:['role','roles','position','looking for','career','goal','dream job','what job','kind of job','field'], chip:'What roles does she want?',
         a:'Glyza is looking for <b>developer roles</b> and internships, where she can build software and keep growing in AI.',
         act:[['Contact form','#contact'],['Resume','resume.pdf']] },
-      { id:'gsc', k:['gsc','budget','money','expense','grocery'],
-        a:'<b>GSC</b> is a budget planner. You set a budget for a day, a week, a month or a set number of days, list what you need to buy with prices, and it shows what\'s left and how much you can spend each day. Data stays on your device.',
-        act:[['Open GSC','https://yusuanc.netlify.app/'],['Project details','#projects']] },
-      { id:'lumen', k:['lumen','jar','wins','win','achievement','star'],
-        a:'<b>LUMEN</b> is an achievement jar. Every win you add drops in as a star, and it tracks your week, all-time and best-day stats, with a daily quote. Everything is saved in your browser.',
-        act:[['Open LUMEN','https://luuumen.netlify.app/'],['Project details','#projects']] },
-      { id:'code', k:['code','source','repo','repository','github','private'],
-        a:'The code for GSC and LUMEN is in <b>private GitHub repositories</b>. Glyza is happy to walk through the code in an interview. Her GitHub profile is github.com/glyza-za.',
-        act:[['GitHub profile','https://github.com/glyza-za']] },
+      { id:'lead', k:['leader','leadership','officer','organization','org','aces','representative','batch','student council'], chip:'Leadership?',
+        a:'Glyza was the <b>Third Year Batch Representative</b> of the Association of Computer Engineering Students (ACES) at NU Laguna for 2025–2026.',
+        act:[['Education','#education']] },
+      { id:'code', k:['code','source','repo','repository','github'],
+        a:'You can find Glyza\'s GitHub profile at <b>github.com/glyza-za</b>. For a walkthrough of her project code, contact her directly.',
+        act:[['GitHub profile','https://github.com/glyza-za'],['Contact','#contact']] },
       { id:'skills', k:['skill','skills','stack','tech','technology','technologies','language','languages','tools','know','framework','code in','coding','program in','programming'], chip:'What are her skills?',
-        a:'<ul><li><b>Languages:</b> Python, C/C++, Java, JavaScript, HTML/CSS</li><li><b>AI & ML:</b> PyTorch, TensorFlow/Keras, OpenCV, computer vision, vision language models</li><li><b>Web & tools:</b> Next.js, Node.js, Supabase, Vercel, Netlify, Git/GitHub, Linux, Figma</li></ul>',
+        a:'<ul><li><b>Languages:</b> Python, Java, C/C++, JavaScript, TypeScript, HTML5, CSS3, SQL</li><li><b>AI &amp; computer vision:</b> machine learning, deep learning, image processing, OpenCV, TensorFlow, Keras</li><li><b>Hardware:</b> embedded systems, Raspberry Pi, ESP32, Arduino, IoT</li><li><b>Tools:</b> Git/GitHub, React, Tailwind CSS, Node.js, MySQL, Vercel, Netlify, Figma</li></ul>',
         act:[['All skills','#skills']] },
-      { id:'ai', k:['ai','ml','machine learning','deep learning','pytorch','tensorflow','keras','opencv','vision','vlm','model','models'],
-        a:'Glyza has completed OpenCV University bootcamps in <b>PyTorch</b>, <b>TensorFlow Keras</b>, <b>OpenCV</b> and <b>Vision Language Models</b>, plus TESDA courses on Azure AI Fundamentals and AWS AI Practitioner. She also uses AI-assisted coding in her own projects.',
+      { id:'ai', k:['ai','ml','machine learning','deep learning','tensorflow','keras','opencv','vision','vlm','model','models','pytorch','image processing'],
+        a:'Glyza\'s AI skills include machine learning, deep learning, computer vision and image processing with <b>OpenCV</b>, <b>TensorFlow</b> and <b>Keras</b>. She holds certificates in Vision Language Models and TensorFlow Keras (OpenCV University), Azure AI Fundamentals (TESDA) and Introduction to Modern AI (Cisco).',
         act:[['Certificates','#certificates']] },
-      { id:'certs', k:['certificate','certificates','certification','certifications','cert','certs','course','courses','credential','credentials','bootcamp','tesda','datadog'], chip:'Certificates?',
-        a:'<b>15 certificates</b>:<ul><li>5 from <b>OpenCV University</b> (VLM, PyTorch, OpenCV, TensorFlow Keras, Python with 100%)</li><li>6 from <b>TESDA</b> (Azure AI, Microsoft security, AWS AI Practitioner course, networks, servers, systems)</li><li>4 from <b>Datadog</b> (Cloud SIEM, incident management, Log Explorer)</li></ul>',
+      { id:'certs', k:['certificate','certificates','certification','certifications','cert','certs','course','courses','credential','credentials','bootcamp','tesda','nc ii','nc2','national certificate','cisco','pmi','safety'], chip:'Certificates?',
+        a:'Her resume certifications:<ul><li><b>National Certificate II in Computer Systems Servicing</b> (TESDA)</li><li>Azure AI Fundamentals and Microsoft Security, Compliance &amp; Identity (TESDA)</li><li>Introduction to Modern AI (Cisco)</li><li>Vision Language Models and TensorFlow Keras (OpenCV University)</li><li>Generative AI for Project Managers (PMI)</li><li>Basic Occupational Safety and Health</li></ul>More are on this page under Certificates.',
         act:[['View certificates','#certificates']] },
-      { id:'edu', k:['school','study','studying','university','college','degree','education','course of','year','graduate','graduation','nu','national university'], chip:'Where does she study?',
-        a:'Glyza is taking a <b>BS in Computer Engineering</b> at <b>National University – Laguna</b> (2023–2027). She is in her 4th year now.',
+      { id:'edu', k:['school','study','studying','university','college','degree','education','course of','year','graduate','graduation','nu','national university','coursework','subjects'], chip:'Where does she study?',
+        a:'Glyza is taking a <b>BS in Computer Engineering</b> at <b>National University – Laguna</b> (2023–2027, expected). Her coursework includes microprocessors, embedded systems, computer vision, machine learning and software engineering.',
         act:[['Education','#education']] },
       { id:'hire', k:['intern','internship','ojt','hire','hiring','job','available','availability','open to','opportunity','collaborate','collaboration','freelance','work with'], chip:'Is she open to internships?',
         a:'Yes. Glyza is <b>open to internships, collaborations and project work</b>. The quickest way to reach her is the contact form or email.',
         act:[['Contact form','#contact']] },
       { id:'contact', k:['contact','email','reach','message','linkedin','talk','connect','call'], chip:'How do I contact her?',
         a:'Email <b>' + EMAIL + '</b>, use the contact form on this page, or connect on LinkedIn.',
-        act:[['Contact form','#contact'],['LinkedIn','https://www.linkedin.com/in/glyzacortez']] },
+        act:[['Contact form','#contact'],['LinkedIn','https://www.linkedin.com/in/glyzascortez']] },
       { id:'resume', k:['resume','cv','curriculum'], chip:'Resume',
-        a:'You can open Glyza\'s one-page resume as a PDF.',
+        a:'You can open Glyza\'s resume as a PDF.',
         act:[['Open resume','resume.pdf']] },
       { id:'where', k:['where','location','located','based','live','from','city','philippines','laguna'],
         a:'Glyza is based in <b>San Pablo City, Laguna, Philippines</b> (GMT+8).' },
