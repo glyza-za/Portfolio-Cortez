@@ -938,7 +938,7 @@ html[data-mode="light"]{--faint:#6e6690}
               <span class="in">Computer Engineer</span>
               <span>Full-Stack Developer</span>
               <span>AI &amp; Computer Vision</span>
-              <span>Embedded Systems</span>
+              <span>Software Developer</span>
               <span>Problem-Solver</span>
             </span>
           </div>
@@ -1023,7 +1023,7 @@ html[data-mode="light"]{--faint:#6e6690}
           <div class="fact"><dt>Based in</dt><dd>San Pablo City<small>Laguna, Philippines</small></dd></div>
           <div class="fact"><dt>Leadership</dt><dd>Third Year Batch Representative<small>ACES – NU Laguna, 2025–2026</small></dd></div>
           <div class="fact"><dt>Focus</dt><dd>Software, AI and hardware–software integration</dd></div>
-          <div class="fact"><dt>Looking for</dt><dd>Developer roles<small>and internships</small></dd></div>
+          <div class="fact"><dt>Looking for</dt><dd>AI and software development roles<small>On-site · open to relocation</small></dd></div>
           <div class="fact"><dt>Languages</dt><dd>English, Filipino<small>and a little Finnish (Suomi)</small></dd></div>
         </dl>
       </aside>
@@ -1993,7 +1993,7 @@ html[data-mode="light"]{--faint:#6e6690}
       { id:'spoken', k:['speak','spoken','fluent','filipino','tagalog','english','finnish','suomi','foreign'],
         a:'Glyza speaks <b>English</b> and <b>Filipino</b>, and a little <b>Finnish (Suomi)</b>.' },
       { id:'role', k:['role','roles','position','looking for','career','goal','dream job','what job','kind of job','field'], chip:'What roles does she want?',
-        a:'Glyza is looking for <b>developer roles</b> and internships, where she can build software and keep growing in AI.',
+        a:'Glyza is looking for roles in <b>AI and software development</b>, including internships. She prefers <b>on-site</b> work and is <b>willing to relocate</b>.',
         act:[['Contact form','#contact'],['Resume','resume.pdf']] },
       { id:'lead', k:['leader','leadership','officer','organization','org','aces','representative','batch','student council'], chip:'Leadership?',
         a:'Glyza was the <b>Third Year Batch Representative</b> of the Association of Computer Engineering Students (ACES) at NU Laguna for 2025–2026.',
@@ -2013,8 +2013,14 @@ html[data-mode="light"]{--faint:#6e6690}
       { id:'edu', k:['school','study','studying','university','college','degree','education','course of','year','graduate','graduation','nu','national university','coursework','subjects'], chip:'Where does she study?',
         a:'Glyza is taking a <b>BS in Computer Engineering</b> at <b>National University – Laguna</b> (2023–2027, expected). Her coursework includes microprocessors, embedded systems, computer vision, machine learning and software engineering.',
         act:[['Education','#education']] },
+      { id:'setup', k:['onsite','on site','remote','remote work','open to remote','work remotely','hybrid','hybrid work','wfh','work from home','relocate','relocation','move','work setup','office','lipat','lumipat'],
+        a:'Glyza prefers <b>on-site</b> work and is <b>willing to relocate</b> for the right role.',
+        act:[['Contact form','#contact']] },
+      { id:'learning', k:['learning','currently learning','studying now','focus','focusing','learning now','pinag aaralan','inaaral'],
+        a:'Right now Glyza is focusing on <b>software development</b>, building on her full-stack work, and growing her skills in <b>AI</b>. She keeps her hardware experience from EVHUB, but software is where she is heading.',
+        act:[['Skills','#skills']] },
       { id:'hire', k:['intern','internship','ojt','hire','hiring','job','available','availability','open to','opportunity','collaborate','collaboration','freelance','work with'], chip:'Is she open to internships?',
-        a:'Yes. Glyza is <b>open to internships, collaborations and project work</b>. The quickest way to reach her is the contact form or email.',
+        a:'Yes. Glyza is <b>open to internships and roles in AI and software development</b>. She prefers on-site work and is willing to relocate. The quickest way to reach her is the contact form or email.',
         act:[['Contact form','#contact']] },
       { id:'contact', k:['contact','email','reach','message','linkedin','talk','connect','call'], chip:'How do I contact her?',
         a:'Email <b>' + EMAIL + '</b>, use the contact form on this page, or connect on LinkedIn. Her phone number is on her resume.',
@@ -2053,8 +2059,8 @@ html[data-mode="light"]{--faint:#6e6690}
     };
     function norm(t){ return (' ' + String(t).toLowerCase().replace(/[^a-z0-9.+ ]/g, ' ').replace(/\s+/g, ' ') + ' '); }
     A.forEach(function(e){ e.k = e.k.concat(EXTRA[e.id] || []).map(function(k){ return norm(k).trim(); }); });
-    var LABEL = { who:'Who is Glyza?', projects:'What has she built?', evhub:'Tell me about EVHUB', hw:'Hardware experience?', hobby:'Hobbies?', spoken:'Languages she speaks?', role:'What roles does she want?', lead:'Leadership?', code:'Can I see her code?', skills:'What are her skills?', ai:'AI experience?', certs:'Certificates?', edu:'Where does she study?', hire:'Is she open to internships?', contact:'How do I contact her?', resume:'Resume', where:'Where is she based?' };
-    var NEXT = { hello:['who','projects','skills'], who:['projects','skills','hire'], projects:['evhub','hw','skills'], evhub:['hw','skills','contact'], hw:['evhub','skills','certs'], hobby:['ai','who'], spoken:['where','who'], role:['hire','resume','contact'], lead:['edu','who'], code:['projects','contact'], skills:['ai','hw','certs'], ai:['certs','skills','projects'], certs:['ai','skills','resume'], edu:['lead','certs','hire'], hire:['role','resume','contact'], contact:['resume','hire'], resume:['contact','hire'], where:['contact','edu'], site:['who','projects'], thanks:['contact','resume'], none:['who','projects','contact'] };
+    var LABEL = { who:'Who is Glyza?', projects:'What has she built?', evhub:'Tell me about EVHUB', hw:'Hardware experience?', hobby:'Hobbies?', spoken:'Languages she speaks?', role:'What roles does she want?', setup:'On-site or remote?', learning:'What is she learning now?', lead:'Leadership?', code:'Can I see her code?', skills:'What are her skills?', ai:'AI experience?', certs:'Certificates?', edu:'Where does she study?', hire:'Is she open to internships?', contact:'How do I contact her?', resume:'Resume', where:'Where is she based?' };
+    var NEXT = { hello:['who','projects','skills'], who:['projects','skills','hire'], projects:['evhub','hw','skills'], evhub:['hw','skills','contact'], hw:['evhub','skills','certs'], hobby:['learning','ai','who'], spoken:['where','who'], role:['setup','hire','resume'], lead:['edu','who'], code:['projects','contact'], skills:['ai','hw','certs'], ai:['certs','skills','projects'], certs:['ai','skills','resume'], edu:['lead','certs','hire'], hire:['setup','role','contact'], setup:['role','hire','contact'], learning:['skills','ai','role'], contact:['resume','hire'], resume:['contact','hire'], where:['contact','edu'], site:['who','projects'], thanks:['contact','resume'], none:['who','projects','contact'] };
     function near(a, b){ // true when one edit apart (typo)
       if (Math.abs(a.length - b.length) > 1) return false;
       var i = 0, j = 0, d = 0;
