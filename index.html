@@ -835,6 +835,9 @@ html[data-mode="light"] .sys-node.hl .sys-ico,html[data-mode="light"] .sys-power
   .resume-preview{max-height:300px}
   .resume-side{gap:12px}
 }
+.msg-next{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px 38px}
+.msg-next button{min-height:34px;padding:6px 11px;border-radius:999px;border:1px dashed var(--line-strong);background:transparent;color:var(--lilac);font:500 13px var(--body);cursor:pointer}
+.msg-next button:hover{border-style:solid;border-color:var(--lilac);color:var(--fg)}
 /* contrast for small grey text */
 :root{--faint:#8a82a6}
 html[data-mode="light"]{--faint:#6e6690}
@@ -2014,7 +2017,7 @@ html[data-mode="light"]{--faint:#6e6690}
         a:'Yes. Glyza is <b>open to internships, collaborations and project work</b>. The quickest way to reach her is the contact form or email.',
         act:[['Contact form','#contact']] },
       { id:'contact', k:['contact','email','reach','message','linkedin','talk','connect','call'], chip:'How do I contact her?',
-        a:'Email <b>' + EMAIL + '</b>, use the contact form on this page, or connect on LinkedIn.',
+        a:'Email <b>' + EMAIL + '</b>, use the contact form on this page, or connect on LinkedIn. Her phone number is on her resume.',
         act:[['Contact form','#contact'],['LinkedIn','https://www.linkedin.com/in/glyzascortez']] },
       { id:'resume', k:['resume','cv','curriculum'], chip:'Resume',
         a:'You can open Glyza\'s resume as a PDF.',
@@ -2026,24 +2029,64 @@ html[data-mode="light"]{--faint:#6e6690}
       { id:'thanks', k:['thanks','thank you','ty','salamat','great','cool','nice'],
         a:'You\'re welcome! Anything else you\'d like to know?' }
     ];
+    /* Filipino / Taglish keywords, follow-up questions */
+    var EXTRA = {
+      hello:['kumusta','musta','magandang umaga','magandang hapon','magandang gabi','hi po','hello po'],
+      who:['sino','sino si glyza','sino ka','pakilala','ipakilala','tungkol sa kanya','tungkol kay glyza'],
+      projects:['proyekto','ginawa','nagawa','gawa niya','mga gawa'],
+      evhub:['charging station','istasyon','tricycle'],
+      hw:['electronics','electronic','circuit','circuits'],
+      hobby:['libangan','hilig','mahilig','gusto niya'],
+      spoken:['wika','salita','nagsasalita','marunong mag english'],
+      role:['posisyon','anong trabaho','gustong trabaho','pangarap'],
+      lead:['pinuno','lider','namuno'],
+      code:['source code','code niya'],
+      skills:['kaya niya','kaya niyang','kayang gawin','kaya niyang gawin','alam niyang','marunong','alam niya','galing','kasanayan','abilidad'],
+      ai:['artificial intelligence'],
+      certs:['sertipiko','sertipikasyon','katibayan'],
+      edu:['saan nag aaral','nag aaral','paaralan','eskwelahan','eskwela','kurso','unibersidad','kolehiyo','anong year','graduate na'],
+      hire:['trabaho','pwede ba','available ba','mag apply','i hire','kunin'],
+      contact:['kontak','makausap','makontak','email niya','numero','cellphone','phone number','phone','number'],
+      resume:['cv'],
+      where:['saan','taga saan','nakatira','lugar','address'],
+      thanks:['salamat','maraming salamat','thank u']
+    };
+    function norm(t){ return (' ' + String(t).toLowerCase().replace(/[^a-z0-9.+ ]/g, ' ').replace(/\s+/g, ' ') + ' '); }
+    A.forEach(function(e){ e.k = e.k.concat(EXTRA[e.id] || []).map(function(k){ return norm(k).trim(); }); });
+    var LABEL = { who:'Who is Glyza?', projects:'What has she built?', evhub:'Tell me about EVHUB', hw:'Hardware experience?', hobby:'Hobbies?', spoken:'Languages she speaks?', role:'What roles does she want?', lead:'Leadership?', code:'Can I see her code?', skills:'What are her skills?', ai:'AI experience?', certs:'Certificates?', edu:'Where does she study?', hire:'Is she open to internships?', contact:'How do I contact her?', resume:'Resume', where:'Where is she based?' };
+    var NEXT = { hello:['who','projects','skills'], who:['projects','skills','hire'], projects:['evhub','hw','skills'], evhub:['hw','skills','contact'], hw:['evhub','skills','certs'], hobby:['ai','who'], spoken:['where','who'], role:['hire','resume','contact'], lead:['edu','who'], code:['projects','contact'], skills:['ai','hw','certs'], ai:['certs','skills','projects'], certs:['ai','skills','resume'], edu:['lead','certs','hire'], hire:['role','resume','contact'], contact:['resume','hire'], resume:['contact','hire'], where:['contact','edu'], site:['who','projects'], thanks:['contact','resume'], none:['who','projects','contact'] };
+    function near(a, b){ // true when one edit apart (typo)
+      if (Math.abs(a.length - b.length) > 1) return false;
+      var i = 0, j = 0, d = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; continue; }
+        if (++d > 1) return false;
+        if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+      }
+      return d + (a.length - i) + (b.length - j) <= 1;
+    }
     var LOW = {glyza:1, about:1, 'tell me':1, her:1, she:1, from:1, know:1, work:1};
     var CHIPS = A.filter(function(x){ return x.chip; });
     function score(q, e){
       var s = 0;
       e.k.forEach(function(k){
         var re = new RegExp('(^|[^a-z])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)');
-        if (re.test(q)) s += LOW[k] ? 0.4 : (k.indexOf(' ') > -1 ? 2 : 1);
+        if (re.test(q)) { s += LOW[k] ? 0.4 : (k.indexOf(' ') > -1 ? 2 : 1); return; }
+        if (k.length >= 5 && k.indexOf(' ') < 0 && !LOW[k]) {
+          var words = q.trim().split(' ');
+          for (var w = 0; w < words.length; w++) { if (words[w].length >= 4 && near(words[w], k)) { s += 0.9; return; } }
+        }
       });
       return s;
     }
     function answer(q){
-      var n = ' ' + q.toLowerCase().replace(/[^a-z0-9.+ ]/g, ' ') + ' ', best = null, bs = 0;
+      var n = norm(q), best = null, bs = 0;
       A.forEach(function(e){ var s = score(n, e); if (s > bs) { bs = s; best = e; } });
       if (best && best.id === 'hello' && n.trim().split(/\s+/).length > 3) {
         var alt = null, as = 0; A.forEach(function(e){ if (e.id !== 'hello') { var s = score(n, e); if (s > as) { as = s; alt = e; } } }); if (alt) best = alt;
       }
-      if (bs < 1) best = null;
-      return best || { a:'I don\'t have an answer for that yet. You can ask Glyza directly at <b>' + EMAIL + '</b>.', act:[['Contact form','#contact']] };
+      if (bs < 0.9) best = null;
+      return best || { id:'none', a:'I don\'t have an answer for that yet. You can ask Glyza directly at <b>' + EMAIL + '</b>, or try one of these:', act:[['Contact form','#contact']] };
     }
     function add(cls, html){ var d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
     function addMe(text){ var d = document.createElement('div'); d.className = 'msg me'; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; }
@@ -2063,6 +2106,13 @@ html[data-mode="light"]{--faint:#6e6690}
       var t = document.createElement('div'); t.className = 'msg bot typing'; t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
       setTimeout(function(){
         t.remove(); var m = add('bot', e.a); if (e.act) m.appendChild(actions(e.act));
+        log.querySelectorAll('.msg-next').forEach(function(x){ x.remove(); });
+        var nx = (NEXT[e.id] || []).filter(function(id){ return LABEL[id]; });
+        if (nx.length) {
+          var row = document.createElement('div'); row.className = 'msg-next';
+          nx.forEach(function(id){ var b = document.createElement('button'); b.type = 'button'; b.textContent = LABEL[id]; b.addEventListener('click', function(){ ask(LABEL[id]); }); row.appendChild(b); });
+          log.appendChild(row);
+        }
         if (!reduce) { m.style.opacity = 0; m.style.transform = 'translateY(6px)'; m.style.transition = 'opacity .25s, transform .25s'; requestAnimationFrame(function(){ m.style.opacity = 1; m.style.transform = 'none'; }); }
         log.scrollTop = log.scrollHeight; busy = false; satyrTalk(false);
       }, reduce ? 0 : 450 + Math.min(700, e.a.length * 2));
