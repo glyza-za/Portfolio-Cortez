@@ -558,7 +558,7 @@ html[data-mode="light"] .dot{box-shadow:none}
 html[data-mode="light"] .cert-thumb .zoom{color:#fff}
 html[data-mode="light"] .ask-backdrop,html[data-mode="light"] .cert-dialog::backdrop{background:rgba(40,28,80,.35)}
 html[data-mode="light"] .brand-mark{color:#fff}
-html[data-mode="light"] #sky{opacity:.5;filter:invert(1) hue-rotate(180deg)}
+html[data-mode="light"] #sky{opacity:1}
 html[data-mode="light"] .boot-log .ok,html[data-mode="light"] .form-status.ok{color:#11845a}
 html[data-mode="light"] .form-status.err{color:#c0306a}
 html.mode-anim,html.mode-anim *,html.mode-anim *::before,html.mode-anim *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease!important}
@@ -2328,72 +2328,72 @@ html[data-mode="light"]{--faint:#6e6690}
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) close(true); });
   })();
 
-  /* ---------- Background: stars + circuit traces with travelling signals ---------- */
+  /* ---------- Background: stars + wireframe wave terrain ---------- */
   var cv = document.getElementById('sky'), cx = cv.getContext('2d');
-  var W, H, DPR, stars = [], traces = [], pulses = [], mx = 0, my = 0;
-  var GRID = 34;
+  var W, H, DPR, stars = [], mx = 0, my = 0, COLS, ROWS, HZ;
   function rand(a, b){ return a + Math.random() * (b - a); }
-  function buildTrace(){
-    var x = Math.round(rand(0, W) / GRID) * GRID, y = Math.round(rand(0, H) / GRID) * GRID;
-    var pts = [[x, y]], dir = Math.random() < .5 ? 0 : 1, steps = 3 + (Math.random() * 4 | 0);
-    for (var s = 0; s < steps; s++) {
-      var len = GRID * (2 + (Math.random() * 5 | 0)) * (Math.random() < .5 ? -1 : 1);
-      if (dir === 0) x += len; else y += len;
-      pts.push([x, y]); dir = 1 - dir;
-    }
-    var total = 0, segs = [];
-    for (var k = 1; k < pts.length; k++) { var d = Math.abs(pts[k][0] - pts[k-1][0]) + Math.abs(pts[k][1] - pts[k-1][1]); segs.push(d); total += d; }
-    return {pts:pts, segs:segs, total:total};
-  }
   function resize(){
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    var n = Math.min(220, (W * H) / 7000 | 0);
-    stars = []; for (var i = 0; i < n; i++) stars.push({x:rand(0, W), y:rand(0, H), r:rand(.3, 1.4), p:rand(0, 6.28), s:rand(.4, 1.4), z:rand(.2, 1)});
-    var t = Math.max(6, Math.min(16, W / 110 | 0));
-    traces = []; pulses = [];
-    for (var j = 0; j < t; j++) { traces.push(buildTrace()); pulses.push({t:j, d:rand(0, 1), v:rand(.0012, .003)}); }
+    HZ = H * (W < 700 ? .58 : .5);                 // horizon line
+    COLS = W < 700 ? 22 : W < 1100 ? 30 : 40;       // fewer points on phones
+    ROWS = W < 700 ? 16 : 22;
+    var n = Math.min(200, (W * HZ) / 4500 | 0);
+    stars = []; for (var i = 0; i < n; i++) stars.push({x:rand(0, W), y:rand(0, HZ * .96), r:rand(.3, 1.3), p:rand(0, 6.28), s:rand(.4, 1.4), z:rand(.2, 1)});
   }
-  function pointAt(tr, f){
-    var dist = f * tr.total;
-    for (var k = 0; k < tr.segs.length; k++) {
-      if (dist <= tr.segs[k]) { var a = tr.pts[k], b = tr.pts[k+1], q = dist / tr.segs[k]; return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; }
-      dist -= tr.segs[k];
-    }
-    return tr.pts[tr.pts.length - 1];
+  // height of the terrain at world (x, z); the middle is kept low so it reads like a valley
+  function hgt(x, z, t){
+    var side = Math.min(1, Math.abs(x) / 1.6);
+    var w = Math.sin(x * 1.7 + t * .35) * Math.cos(z * .9 - t * .6) + .55 * Math.sin(x * 3.1 - z * 1.3 + t * .4) + .3 * Math.cos(z * 2.2 + x * .8);
+    return (.12 + .88 * side * side) * (w + 1.2) * .55;
   }
   function draw(time){
     cx.clearRect(0, 0, W, H);
-    var ox = mx * 10, oy = my * 10;
-    // traces
-    cx.lineWidth = 1; cx.strokeStyle = 'rgba(180,160,255,0.07)';
-    traces.forEach(function(tr){
-      cx.beginPath(); cx.moveTo(tr.pts[0][0] + ox * .4, tr.pts[0][1] + oy * .4);
-      for (var k = 1; k < tr.pts.length; k++) cx.lineTo(tr.pts[k][0] + ox * .4, tr.pts[k][1] + oy * .4);
-      cx.stroke();
-      var e = tr.pts[tr.pts.length - 1]; cx.fillStyle = 'rgba(200,180,255,0.18)'; cx.fillRect(e[0] - 2 + ox * .4, e[1] - 2 + oy * .4, 4, 4);
-    });
-    // pulses
-    pulses.forEach(function(p){
-      p.d += p.v; if (p.d > 1) { p.d = 0; traces[p.t] = buildTrace(); }
-      var tr = traces[p.t];
-      for (var g = 0; g < 10; g++) {
-        var f = p.d - g * .012; if (f < 0) break;
-        var pt = pointAt(tr, f);
-        cx.fillStyle = 'rgba(226,190,255,' + (0.7 * (1 - g / 10)) + ')';
-        cx.beginPath(); cx.arc(pt[0] + ox * .4, pt[1] + oy * .4, 1.8 - g * .12, 0, 6.283); cx.fill();
-      }
-    });
+    var t = time * .001, ox = mx * 10, oy = my * 10, L = document.documentElement.getAttribute('data-mode') === 'light';
+    var LINE = L ? '110,80,220,' : '176,150,255,', DEPTH = L ? '143,107,255,' : '201,184,255,', K = L ? 1.1 : 1.35;
     // stars
     stars.forEach(function(s){
-      var a = .35 + .45 * Math.sin(time * .001 * s.s + s.p);
-      cx.fillStyle = 'rgba(232,224,255,' + a.toFixed(3) + ')';
+      var a = .3 + .4 * Math.sin(t * s.s + s.p);
+      cx.fillStyle = L ? 'rgba(120,90,220,' + (a * .45).toFixed(3) + ')' : 'rgba(232,224,255,' + a.toFixed(3) + ')';
       cx.beginPath(); cx.arc(s.x + ox * s.z, s.y + oy * s.z, s.r, 0, 6.283); cx.fill();
     });
+    // horizon glow
+    var g = cx.createLinearGradient(0, HZ - 60, 0, HZ + 40);
+    g.addColorStop(0, 'rgba(143,107,255,0)'); g.addColorStop(.6, 'rgba(143,107,255,' + (L ? .08 : .14) + ')'); g.addColorStop(1, 'rgba(143,107,255,0)');
+    cx.fillStyle = g; cx.fillRect(0, HZ - 60, W, 100);
+    // project the grid
+    var span = 4.2, near = 1, far = 9, f = W < 700 ? W * .9 : W * .55, cam = 1.35, shiftX = mx * .25;
+    var pts = [];
+    for (var j = 0; j < ROWS; j++) {
+      var z = near + (far - near) * Math.pow(j / (ROWS - 1), 1.35), row = [];
+      for (var i = 0; i < COLS; i++) {
+        var x = (i / (COLS - 1) - .5) * 2 * span, y = hgt(x, z, t);
+        row.push([W / 2 + (x - shiftX) * f / z, HZ + (cam - y) * f / z * .62]);
+      }
+      pts.push(row);
+    }
+    cx.lineWidth = 1;
+    for (var j2 = 0; j2 < ROWS; j2++) {               // across (wave lines)
+      var fade = 1 - j2 / ROWS, al = Math.min(.6, (.06 + .34 * fade * fade) * K).toFixed(3);
+      cx.strokeStyle = 'rgba(' + LINE + al + ')';
+      cx.beginPath();
+      for (var i2 = 0; i2 < COLS; i2++) { var q = pts[j2][i2]; if (i2) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }
+      cx.stroke();
+      if (j2) {                                        // depth lines between this row and the one before (the boxes)
+        cx.strokeStyle = 'rgba(' + DEPTH + (al * .75).toFixed(3) + ')';
+        cx.beginPath();
+        for (var i3 = 0; i3 < COLS; i3++) { var p0 = pts[j2 - 1][i3], p1 = pts[j2][i3]; cx.moveTo(p0[0], p0[1]); cx.lineTo(p1[0], p1[1]); }
+        cx.stroke();
+      }
+    }
+    // a soft fade so the bottom of the screen stays readable
+    var fb = cx.createLinearGradient(0, H * .82, 0, H);
+    var bgc = L ? '247,244,253,' : '10,8,18,'; fb.addColorStop(0, 'rgba(' + bgc + '0)'); fb.addColorStop(1, 'rgba(' + bgc + '.5)');
+    cx.fillStyle = fb; cx.fillRect(0, H * .82, W, H * .18);
   }
-  var raf = 0;
-  function loop(t){ draw(t); raf = requestAnimationFrame(loop); }
+  var raf = 0, last = 0;
+  function loop(t){ if (t - last > 32) { draw(t); last = t; } raf = requestAnimationFrame(loop); }  // ~30 fps is plenty
   resize();
   addEventListener('resize', function(){ resize(); if (reduce) draw(0); });
   addEventListener('pointermove', function(e){ mx = e.clientX / W - .5; my = e.clientY / H - .5; }, {passive:true});
