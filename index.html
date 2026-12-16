@@ -762,15 +762,12 @@ html[data-mode="light"] .sys-node.hl .sys-ico,html[data-mode="light"] .sys-power
 .cert-tabs{margin-bottom:18px}
 
 /* ---------- resume section ---------- */
-.resume-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.resume-wrap{display:grid;gap:18px;max-width:620px}
 .resume-preview{display:block;padding:0;background:#fff;overflow:hidden;max-height:560px;position:relative}
 .resume-preview img{display:block;width:100%;height:auto}
 .resume-preview::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,transparent,rgba(var(--deep),.35))}
-.resume-side{padding:26px;display:grid;gap:16px}
-.resume-side h3{margin:0;font-family:var(--display);font-weight:500;font-size:20px}
 .resume-btns{display:flex;flex-wrap:wrap;gap:10px}
 .resume-btns .btn{min-height:44px}
-.resume-note{margin:0;font-family:var(--mono);font-size:12px;color:var(--faint)}
 
 /* ---------- phone menu ---------- */
 .menu-btn{display:none;width:40px;height:40px;flex:none;place-items:center;border-radius:12px;border:1px solid var(--line-strong);background:rgba(201,184,255,.06);color:var(--fg);cursor:pointer}
@@ -795,7 +792,7 @@ html[data-mode="light"] .sys-node.hl .sys-ico,html[data-mode="light"] .sys-power
 .to-top{font-family:var(--mono)}
 
 @media (max-width:1060px){.menu-btn{display:grid}.nav .nav-resume{display:none}}
-@media (max-width:900px){.resume-grid{grid-template-columns:1fr}.resume-preview{max-height:420px}}
+@media (max-width:900px){.resume-preview{max-height:420px}}
 @media (max-width:720px){
   .nav .btn-primary{display:none}
   .bring{padding:18px;gap:16px}
@@ -811,7 +808,6 @@ html[data-mode="light"] .sys-node.hl .sys-ico,html[data-mode="light"] .sys-power
   .sys-link{align-self:flex-start;margin-left:12px}
   .sys-bridge{margin-left:41px}
   .skills-box{padding:16px;gap:14px}
-  .resume-side{padding:20px}
   .resume-btns .btn{flex:1 1 140px;justify-content:center}
   .foot{flex-direction:column;align-items:flex-start;gap:8px}
 }
@@ -833,7 +829,6 @@ html[data-mode="light"] .sys-node.hl .sys-ico,html[data-mode="light"] .sys-power
   .sys-lane{padding:12px;gap:8px}
   .sys-bridge{height:14px;margin-left:24px}
   .resume-preview{max-height:300px}
-  .resume-side{gap:12px}
 }
 .msg-next{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px 38px}
 .msg-next button{min-height:34px;padding:6px 11px;border-radius:999px;border:1px dashed var(--line-strong);background:transparent;color:var(--lilac);font:500 13px var(--body);cursor:pointer}
@@ -1269,24 +1264,14 @@ html[data-mode="light"]{--faint:#6e6690}
   <section id="resume">
     <p class="kicker"><span class="k-num">08 /</span> Resume</p>
     <h2 class="reveal">My resume</h2>
-    <div class="resume-grid">
-      <a class="card resume-preview reveal" href="resume.pdf" target="_blank" rel="noopener" aria-label="Open my resume (PDF)">
+    <div class="resume-wrap reveal">
+      <div class="resume-btns">
+        <a class="btn btn-primary" href="resume.pdf" download="Glyza-Cortez-Resume.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</a>
+        <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open full view</a>
+      </div>
+      <a class="card resume-preview" href="resume.pdf" target="_blank" rel="noopener" aria-label="Open my resume (PDF)">
         <img src="assets/resume-preview.webp" alt="Preview of Glyza Cortez's resume" width="900" height="1165" loading="lazy" decoding="async">
       </a>
-      <div class="card resume-side reveal">
-        <h3>One page, everything in one place</h3>
-        <ul class="ticks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Professional summary and technical skills</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Education, coursework and leadership</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>EVHUB capstone project</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Certifications, including TESDA NC II</li>
-        </ul>
-        <div class="resume-btns">
-          <a class="btn btn-primary" href="resume.pdf" download="Glyza-Cortez-Resume.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</a>
-          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open full view</a>
-        </div>
-        <p class="resume-note">PDF · 1 page · updated December 2026</p>
-      </div>
     </div>
   </section>
 
